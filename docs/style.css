@@ -1,114 +1,84 @@
-/* Status words (`in press`, `open access`) never break mid-phrase. */
+/* One page, one column, system fonts, no scripts. Follows the device's light or dark setting. */
 
-code { display: inline-block; white-space: nowrap; }
-
-/* Profile block at the top of the docked sidebar. */
-
-.profile {
-  padding: 0.5rem 0.25rem 1rem;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
-  margin-bottom: 0.5rem;
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #111;
+  --muted: #5a5f66;
+  --line: #ddd;
+  --link: #70439c;
 }
 
-.profile .portrait {
-  display: none;
-  width: 9rem;
-  height: 9rem;
-  margin: 0.25rem auto 1rem;
-  border-radius: 50%;
-  background-size: cover;
-  background-position: center;
-}
-
-.profile .profile-name {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin: 0 0 0.35rem;
-}
-
-.profile .profile-role {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  opacity: 0.75;
-  margin: 0;
-}
-
-/* Sidebar links: icon and label on one line, no wrapping. */
-
-.sidebar-item .sidebar-link { white-space: nowrap; }
-.sidebar-item .sidebar-link .bi { margin-right: 0.35rem; }
-#quarto-sidebar .sidebar-divider { margin: 1.4rem 0 1.25rem; }
-
-/* Heading rhythm in the body. */
-
-#title-block-header { margin-bottom: 2.25rem; }
-h2 { font-size: 1.5rem; margin-top: 2.5rem; padding-bottom: 0.4rem; }
-h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; opacity: 0.7; margin-top: 1.75rem; margin-bottom: 1rem; }
-p { line-height: 1.6; }
-
-/* Sidebar order without a navbar: name and toggle, role, page links, search. */
-
-#quarto-sidebar {
-  flex-direction: column;
-  padding: 1.25rem 1rem 1.5rem;
-}
-
-/* Desktop: docked, content-height. Phones: Bootstrap collapse stays in charge. */
-
-@media (min-width: 992px) {
-  #quarto-sidebar {
-    display: flex;
-    height: auto !important;
-    max-height: calc(100vh - 2rem) !important;
-    align-self: start;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181a1b;
+    --fg: #e4e6eb;
+    --muted: #9fa6af;
+    --line: #35383c;
+    --link: #c2a3ef;
   }
 }
-@media (max-width: 991.98px) {
-  #quarto-sidebar.collapse:not(.show) { display: none; }
-  #quarto-sidebar.show { display: flex; }
-}
-#quarto-sidebar > .sidebar-header { order: 1; }
-#quarto-sidebar > .quarto-sidebar-header { order: 2; }
-#quarto-sidebar > .sidebar-menu-container { order: 3; }
-#quarto-sidebar > .flex-shrink-0 { order: 4; margin-top: 1.75rem; }
-#quarto-sidebar > .quarto-sidebar-footer { order: 5; margin-top: 0.75rem; }
-#quarto-sidebar .sidebar-tools-main { display: none; }
-#quarto-sidebar .sidebar-search input { font-size: 0.85rem; }
 
-#quarto-sidebar .sidebar-title { font-size: 1.25rem; font-weight: 600; }
-#quarto-sidebar .sidebar-title .sidebar-tools-main { margin-left: 0.75rem; }
-.profile { padding-top: 0; border-bottom: none; margin-bottom: 0.25rem; }
-.profile .profile-role { margin-top: 0.25rem; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 
-/* Sun/moon theme switch in the sidebar footer. */
-
-.theme-switch .theme-toggle {
-  font-size: 0.85rem;
-  opacity: 0.7;
-  text-decoration: none;
-}
-.theme-switch .theme-toggle:hover { opacity: 1; }
-.theme-switch .bi { margin-right: 0.35rem; }
-body.quarto-light .theme-switch .to-light { display: none; }
-body.quarto-dark .theme-switch .to-dark { display: none; }
-
-/* Always reserve the scrollbar so short and long pages line up. */
-
-html { overflow-y: scroll; }
-
-/* Page links read as navigation; contact links below the divider are quieter. */
-
-#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item .sidebar-link {
-  font-size: 1.05rem;
-  font-weight: 600;
-  padding: 0.3rem 0;
+body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  color: var(--fg);
+  font: 16px/1.6 Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
 }
 
-#quarto-sidebar .sidebar-menu-container > ul > li.px-0 ~ li.sidebar-item .sidebar-link {
-  font-size: 0.9rem;
-  font-weight: 400;
-  opacity: 0.8;
-  padding: 0.15rem 0;
+p { margin: 0 0 1em; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 18px; }
+.links { margin: 0; }
+
+h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 40px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
 }
 
-#quarto-sidebar .sidebar-menu-container > ul > li.px-0 ~ li.sidebar-item .sidebar-link:hover { opacity: 1; }
+.note { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+
+/* Dated lists: year in a narrow left column, title and venue on the right */
+
+.bib { list-style: none; margin: 0; padding: 0; }
+.bib li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 4px 0;
+}
+.bib li:has(> .yr:not(:empty)):not(:first-child) { margin-top: 8px; }
+.yr { color: var(--muted); font-variant-numeric: tabular-nums; }
+.t { line-height: 1.4; }
+.m { grid-column: 2; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.st { font-size: 14px; color: var(--muted); white-space: nowrap; }
+
+footer {
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 540px) {
+  body { padding: 28px 16px 48px; }
+  .bib li { grid-template-columns: 1fr; }
+  .m { grid-column: 1; }
+  .yr:empty { display: none; }
+}
+
+@media print {
+  :root { --bg: #fff; --fg: #000; --muted: #444; --line: #ccc; --link: #000; }
+  body { padding: 0; max-width: none; font-size: 10.5pt; }
+}
