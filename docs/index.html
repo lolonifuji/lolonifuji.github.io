@@ -6,11 +6,26 @@
 <title>Loris Lombardi</title>
 <meta name="description" content="Loris Lombardi, PhD candidate at the University of Tsukuba. Computational research on AI discourse and online hostility in Japan.">
 <link rel="canonical" href="https://lorislombardi.jp/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
+<div class="page">
+
+<nav class="toc" aria-label="Contents">
+<a href="#about">About</a>
+<a href="#publications">Publications</a>
+<a href="#conference-presentations">Conference presentations</a>
+<a href="#talks">Talks</a>
+<a href="#teaching">Teaching</a>
+</nav>
+
+<div class="content">
+
+<header id="about">
 <h1>Loris Lombardi</h1>
 <p>I am a PhD candidate in International and Advanced Japanese Studies at the University of Tsukuba. My research applies computational text analysis to Japanese online discourse, with a focus on toxicity, hate speech, and political communication.</p>
 <p>My dissertation is a computational study of hostility in Japanese anonymous news commentary, based on a complete corpus of 5channel’s Newsplus board (2017–2026). It combines large-scale text analysis with human-in-the-loop annotation to measure toxicity and hate speech in Japanese. Alongside the dissertation, I work on public discourse around AI and emerging technologies in Japan, and on quantitative analysis of National Diet records.</p>
@@ -71,6 +86,22 @@
 </main>
 
 <footer>Last updated December 2026 · <a href="https://github.com/lolonifuji/lolonifuji.github.io">source</a></footer>
+
+</div>
+
+</div>
+
+<script>
+// Highlight the section being read in the left-hand contents list.
+const links = [...document.querySelectorAll(".toc a")];
+const targets = links.map(a => document.querySelector(a.hash));
+function mark() {
+  const i = Math.max(0, targets.findLastIndex(t => t.getBoundingClientRect().top < 140));
+  links.forEach((a, k) => a.classList.toggle("on", k === i));
+}
+addEventListener("scroll", mark, { passive: true });
+mark();
+</script>
 
 </body>
 </html>
